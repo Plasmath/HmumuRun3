@@ -237,6 +237,7 @@ def doCategories(df,mc,year):
           .Define("dRjetVlep2_mask","Jet_eta")
           #
           .Define("goodElectrons","{}".format(eleSel))
+          .Define("looseElectrons",selections["LOOSEelectrons"])
 #          .Define("jetEle_mask", "cleaningMask(Electron_jetIdx[goodElectrons],nJet)")
           #
           .Define("BJETS", f"{BJETSmedium}")
@@ -252,6 +253,7 @@ def doCategories(df,mc,year):
               .Define("boson_genMassZ","getGenPart_boson(GenPart_mass, GenPart_status, GenPart_pdgId, GenPart_genPartIdxMother, 23)")
               .Define("boson_genPtZ","getGenPart_boson(GenPart_pt, GenPart_status, GenPart_pdgId, GenPart_genPartIdxMother, 23)")
               .Redefine("boson_ptWeight","(float)computeDYturbo(boson_genPtZ, boson_genMassZ)")
+              .Define("genWdecay","genWdecay(GenPart_pdgId, GenPart_genPartIdxMother)")
 #              .Define("higgs_genPtLHE","getLHEPart_boson(LHEPart_pt, LHEPart_status, LHEPart_pdgId, 25)")
 #              .Define("boson_genPtLHE","getLHEPart_boson(LHEPart_pt, LHEPart_status, LHEPart_pdgId, 23)")
               )
@@ -295,7 +297,7 @@ def doCategories(df,mc,year):
     ]
 
     met_filters = [
-        ("FILTER", "PuppiMET_pt>150", "MET > 150"),
+        #("FILTER", "PuppiMET_pt>150", "MET > 150"),
         ("FILTER", selections["METFilters"], "apply MET filters"),
     ]
 

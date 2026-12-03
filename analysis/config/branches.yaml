@@ -41,10 +41,14 @@ base:
   - Muon2_pt
   - Muon1_eta
   - Muon2_eta
+  - Muon1_phi
+  - Muon2_phi
   - PuppiMET_pt
   - PuppiMET_phi
   - nGoodJetsAll
   - discrMVA
+  - goodElectrons
+  - looseElectrons
 
 # ---------------------------------------------------------------------
 #  Written for every category, MC only. These are defined in the common
@@ -107,6 +111,8 @@ per_mode:
     - Muon2_sip3d
     - dPhiMETH
     - RPt
+    - Electron_pt
+    - Electron_eta
 
   isVlep:
     - Muon1_promptMVA
@@ -205,6 +211,7 @@ per_mode_mc_only:
   isZinv:
     - boson_genMassZ
     - boson_genPtZ
+    - genWdecay
 
   isVlep:
     - Lepton_genPartFlav

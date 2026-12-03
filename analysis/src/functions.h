@@ -367,6 +367,17 @@ int genOriginPdg(int gi, const Vec_i& pdg, const Vec_s& mom) {
   return 0;
 }
 
+// |pdgId| of the first W's decay: 1-5 quarks, 11/13/15 leptons, 0 if no W
+int genWdecay(const Vec_i& pdg, const Vec_s& mom) {
+  for (size_t i = 0; i < pdg.size(); ++i) {
+    int m = mom[i], a = std::abs(pdg[i]);
+    if (m < 0 || std::abs(pdg[m]) != 24 || a == 24) continue;
+    if (a == 12 || a == 14 || a == 16) return a - 1;
+    return a;
+  }
+  return 0;
+}
+
 float getGenPart_boson(const Vec_f & GenPart_xyz, const Vec_i & GenPart_status, const Vec_i & GenPart_pdgId, const Vec_s &  GenPart_genPartIdxMother, int typeBos=23) {
 
   // this only works for Z
