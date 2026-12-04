@@ -6,3 +6,5 @@
 **LOCAL**
 .DS_Store
 analysis/.ipynb_checkpoints/
+.ipynb_checkpoints/
+postprocess/.ipynb_checkpoints/
