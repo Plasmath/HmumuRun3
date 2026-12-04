@@ -9,7 +9,7 @@ df = ROOT.RDataFrame("events", [dir_WmH,dir_WpH])
 dfe = df.Filter("genWdecay == 11", "electron")
 dfm = df.Filter("genWdecay == 13", "muon")
 dft = df.Filter("genWdecay == 15", "tau")
-dfq = df.Filter("genWdecay <= 5", "quark")
+dfq = df.Filter("genWdecay <= 5", "quark") = ])
 
 data = [dfe,dfm,dft,dfq]
 names = ["electron", "muon", "tau", "quark"]

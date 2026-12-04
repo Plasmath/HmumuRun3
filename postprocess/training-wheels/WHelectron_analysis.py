@@ -11,29 +11,49 @@ df = (
     .Filter("leading_electron_pt > 0")
 )
 
-df_true = df.Filter("genWdecay == 11", "electron")
+np_dict = df.AsNumpy(["electronParent","Electron_pt","Electron_eta"])
+parents = np_dict["electronParent"]
+pts = np_dict["Electron_pt"]
+eta = np_dict["Electron_eta"]
 
+pt_from_W = []
+for i in range(len(parents)):
+    fromW = [j for j in range(len(parents[i])) if parents[i][j] == 24] # W boson
+    
+    if len(fromW) == 0:
+        continue
+    
+    max_pt = max([pts[i][j] for j in fromW])
+    max_pt_index = list(np.asarray(pts[i])).index(max_pt)
+    
+    pt_from_W.append(eta[i][max_pt_index])
+
+pt_from_W = np.array(pt_from_W, dtype=np.float64)
+
+#histograms
+h1 = ROOT.RDF.TH1DModel("h_dist", ";;Count", 100, -3.2, 3.2)
+
+hist1 = df.Histo1D(h1, "leading_electron_eta")
+hist2 = ROOT.TH1D("h", ";;Count", 100, -3.2, 3.2)
+hist2.FillN(len(pt_from_W), pt_from_W, np.ones_like(pt_from_W))
+
+# drawing everything
 ROOT.gStyle.SetPalette(ROOT.kRainBow)
 
 canvas = ROOT.TCanvas("c", "Distribution", 800, 600)
 canvas.SetLogy()
 
-h1 = ROOT.RDF.TH1DModel("h_dist", ";;Count", 50, 0, 20)
-
-hist = df.Histo1D(h1, "leading_electron_pt");
-hist_true = df_true.Histo1D(h1, "leading_electron_pt");
-
-hstack = ROOT.THStack("hs", "Leading electron pt (zoomed in);;Count")
+hstack = ROOT.THStack("hs", "Leading electron eta;;Count")
 legend = ROOT.TLegend(0.65, 0.70, 0.88, 0.88)
 
-hist.SetLineWidth(2)
-hist_true.SetLineWidth(2)
+hist1.SetLineWidth(2)
+hist2.SetLineWidth(2)
 
-hstack.Add(hist.GetPtr())
-hstack.Add(hist_true.GetPtr())
+hstack.Add(hist1.GetPtr())
+hstack.Add(hist2)
 
-legend.AddEntry(hist.GetPtr(),"All electrons","l")
-legend.AddEntry(hist_true.GetPtr(),"From W boson","l")
+legend.AddEntry(hist1.GetPtr(),"All electrons","l")
+legend.AddEntry(hist2,"From W boson","l")
 
 #hstack.SetMaximum(10 * hstack.GetMaximum());
 

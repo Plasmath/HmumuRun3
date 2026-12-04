@@ -238,6 +238,7 @@ def doCategories(df,mc,year):
           #
           .Define("goodElectrons","{}".format(eleSel))
           .Define("looseElectrons",selections["LOOSEelectrons"])
+          .Define("electronParent","decaySource(Electron_genPartIdx,GenPart_genPartIdxMother)")
 #          .Define("jetEle_mask", "cleaningMask(Electron_jetIdx[goodElectrons],nJet)")
           #
           .Define("BJETS", f"{BJETSmedium}")

@@ -378,6 +378,15 @@ int genWdecay(const Vec_i& pdg, const Vec_s& mom) {
   return 0;
 }
 
+Vec_i decaySource(const Vec_s& indices, const Vec_i& pdg) {
+    Vec_i decay_pdg;
+    for (size_t i = 0; i < indices.size(); i++)
+    {
+        decay_pdg.push_back(std::abs(pdg[indices[i]]));
+    }
+    return decay_pdg;
+}
+
 float getGenPart_boson(const Vec_f & GenPart_xyz, const Vec_i & GenPart_status, const Vec_i & GenPart_pdgId, const Vec_s &  GenPart_genPartIdxMother, int typeBos=23) {
 
   // this only works for Z

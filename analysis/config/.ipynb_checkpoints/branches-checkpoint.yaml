@@ -49,6 +49,7 @@ base:
   - discrMVA
   - goodElectrons
   - looseElectrons
+  - electronParent
 
 # ---------------------------------------------------------------------
 #  Written for every category, MC only. These are defined in the common
